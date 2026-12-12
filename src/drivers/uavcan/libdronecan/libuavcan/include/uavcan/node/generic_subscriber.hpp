@@ -249,11 +249,11 @@ class UAVCAN_EXPORT GenericSubscriber : public GenericSubscriberOnListener<Trans
      * The last CAN FD frame of a multi-frame transfer is zero-padded up to the next data length a DLC encodes,
      * at most 15 bytes (48 to 64), and the padding is reassembled with the payload.
      */
-    enum { MaxCanFdPadding = 15 };
+    static constexpr unsigned MaxCanFdPadding = 15;
 #else
     static int decodeForwarder(void* rx_struct, ScalarCodec& codec);
 
-    enum { MaxCanFdPadding = 0 };
+    static constexpr unsigned MaxCanFdPadding = 0;
 #endif
 
     int genericStart(bool (Dispatcher::*registration_method)(TransferListener*))
