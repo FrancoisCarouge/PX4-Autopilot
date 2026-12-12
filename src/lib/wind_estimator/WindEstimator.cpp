@@ -55,7 +55,7 @@ Typed typed(const matrix::Matrix<float, R, C> &m)
 			for (std::size_t j{0}; j < C; ++j) {
 				// a structural zero of the pattern is not stored
 				if (const std::size_t index{Pattern.index_of(i, j)}; index != fcarouge::sparse::absent) {
-					value.values[index] = m(i, j);
+					value.data()[index] = m(i, j);
 				}
 			}
 		}
@@ -73,7 +73,7 @@ matrix::Matrix<Type, Pattern.rows, Pattern.columns> untyped_storage(const fcarou
 	for (std::size_t i{0}; i < Pattern.rows; ++i) {
 		for (std::size_t j{0}; j < Pattern.columns; ++j) {
 			if (const std::size_t index{Pattern.index_of(i, j)}; index != fcarouge::sparse::absent) {
-				m(i, j) = value.values[index];
+				m(i, j) = value.data()[index];
 			}
 		}
 	}
