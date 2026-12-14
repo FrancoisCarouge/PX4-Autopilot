@@ -44,4 +44,4 @@ px4_add_module(
 		wind_estimator
 )
 
-px4_add_functional_gtest(SRC AirspeedValidatorTest.cpp LINKLIBS modules__airspeed_selector airspeed)
+px4_add_functional_gtest(SRC AirspeedValidatorTest.cpp LINKLIBS modules__airspeed_selector airspeed wind_estimator)
