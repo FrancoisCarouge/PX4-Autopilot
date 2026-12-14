@@ -44,3 +44,5 @@ px4_add_module(
 	DEPENDS
 		fcarouge
 	)
+
+px4_add_unit_gtest(SRC KalmanFilterTest.cpp EXTRA_SRCS KalmanFilter.cpp LINKLIBS fcarouge)
