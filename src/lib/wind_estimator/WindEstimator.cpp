@@ -167,7 +167,7 @@ WindEstimator::update(uint64_t time_now)
 	Qk.at<INDEX_W_N, INDEX_W_N>(_wind_psd * dt);
 	Qk.at<INDEX_W_E, INDEX_W_E>(Qk.at<INDEX_W_N, INDEX_W_N>());
 	Qk.at<INDEX_TAS_SCALE, INDEX_TAS_SCALE>(kTasScalePsd * tas_psd_multiplier * dt);
-	_P = Covariance{_P + Qk};
+	_P += Qk;
 }
 
 template <typename Observation>
@@ -178,10 +178,10 @@ WindEstimator::correct(const matrix::Matrix<float, 1, 3> &H, const matrix::Matri
 	const auto k = typed<Gain<Observation>>(K);
 
 	// apply correction to state
-	_state = State{_state + k *px4_typed_linear_algebra::Vector<Observation>{innov}};
+	_state += k * px4_typed_linear_algebra::Vector<Observation> {innov};
 
 	// update covariance matrix
-	_P = Covariance{_P - k *h * _P};
+	_P -= k * h * _P;
 }
 
 void
