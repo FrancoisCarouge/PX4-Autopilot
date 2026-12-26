@@ -203,7 +203,7 @@ public:
 		const Ratio scale{_lambda *mp_units::one + (phi_t *_P * phi).template at<>()};
 		_P = Covariance{(_P - _P *phi *phi_t *_P * (1.f / scale)) *(1.f / _lambda)};
 		_innovation = Output{_y[N] - (phi_t * _theta_hat).template at<>()};
-		_theta_hat = Coefficients{_theta_hat + _P *phi * _innovation};
+		_theta_hat += _P * phi * _innovation;
 
 		arx_rls::forEachIndex<kSize>([&](auto i) {
 			using Coefficient = std::remove_cvref_t<decltype(_theta_hat.template at<i>())>;
